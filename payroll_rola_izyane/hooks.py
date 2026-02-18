@@ -5,6 +5,26 @@ app_description = "Generic Payroll System"
 app_email = "sudeep.panchpuri@rolaface.com"
 app_license = "mit"
 
+
+# Override Payroll Entry naming
+doc_events = {
+    "Payroll Entry": {
+        "before_insert": "payroll_rola_izyane.overrides.payroll_entry.before_insert",
+        "before_submit": "payroll_rola_izyane.overrides.payroll_entry.before_submit",
+    }
+}
+
+
+# hooks.py
+fixtures = [
+    {
+        "dt": "Custom Field",
+        "filters": [
+            ["dt", "in", ["Payroll Entry"]]
+        ]
+    }
+]
+
 # Apps
 # ------------------
 
